@@ -570,10 +570,9 @@
           <div>
             <label class="query-label" for="modeSelect">发动方式</label>
             <select id="modeSelect">
-              <option value="random">方案一：直接发动（完全随机）</option>
-              <option value="prefix">方案二：前缀匹配（首字母/前几个字）</option>
+              <option value="random">方案一：直接发动（全网随机入口）</option>
+              <option value="prefix">方案二：全网搜索（首字母/前几个字）</option>
               <option value="query">关键词搜索入口</option>
-              <option value="portal">随机趣味入口</option>
             </select>
           </div>
           <div>
@@ -585,8 +584,8 @@
           </div>
         </div>
 
-        <label class="query-label" for="queryInput">目标前缀 / 接口母（前缀模式填写）</label>
-        <input id="queryInput" type="text" maxlength="80" placeholder="例如：B、百度、Github、B 站、zh" autocomplete="off" />
+        <label class="query-label" for="queryInput">目标前缀 / 接口母（全网搜索模式填写）</label>
+        <input id="queryInput" type="text" maxlength="80" placeholder="例如：B、百度、Github、B 站、zh；直接发动可留空" autocomplete="off" />
 
         <div class="range-row">
           <label class="query-label" for="powerRange" style="margin:0;">技能能量</label>
@@ -613,11 +612,11 @@
         <div class="core">
           <div class="core-card">
             <b>01 / 直接发动</b>
-            <span>不输入目标前缀，从内置网页池随机抽取一个传送门。</span>
+            <span>不输入目标前缀，直接生成全网随机网页探索入口。</span>
           </div>
           <div class="core-card">
-            <b>02 / 前缀匹配</b>
-            <span>输入网站名称前几个字、英文首字母或域名前缀，只从匹配项中随机抽取。</span>
+            <b>02 / 全网搜索</b>
+            <span>输入网站名称前几个字、英文首字母或域名前缀，直接跳转到全网搜索结果。</span>
           </div>
           <div class="core-card">
             <b>03 / 离线运行</b>
@@ -656,97 +655,21 @@
       const copyBtn = $("copyBtn");
       const logBox = $("logBox");
 
-      const randomSites = [
+      const searchEngines = [
         {
-          name: "维基百科 · 随机词条",
-          url: "https://zh.wikipedia.org/wiki/Special:Random",
-          desc: "进入维基百科随机词条，适合开启一次未知知识传送。",
-          tag: "知识随机",
-          keywords: ["维基", "百科", "wikipedia", "wiki", "w"]
+          name: "Bing 全网搜索",
+          url: "https://www.bing.com/search?q=",
+          random: "https://www.bing.com/search?q=random+website+portal&form=QBLH"
         },
         {
-          name: "GitHub · 开源仓库",
-          url: "https://github.com/",
-          desc: "前往 GitHub 探索开源项目、代码社区与网页仓库。",
-          tag: "开源探索",
-          keywords: ["github", "git", "代码", "开源", "g"]
+          name: "DuckDuckGo 全网搜索",
+          url: "https://duckduckgo.com/?q=",
+          random: "https://duckduckgo.com/?q=random+website+portal&ia=web"
         },
         {
-          name: "MDN · Web 文档",
-          url: "https://developer.mozilla.org/zh-CN/docs/Web",
-          desc: "进入 Web 技术文档库，寻找下一个网页开发灵感。",
-          tag: "前端接口",
-          keywords: ["mdn", "mozilla", "前端", "web", "m"]
-        },
-        {
-          name: "NASA · 天文图片",
-          url: "https://apod.nasa.gov/apod/astropix.html",
-          desc: "查看 NASA 每日天文图，从神秘宇宙画面开始。",
-          tag: "宇宙视觉",
-          keywords: ["nasa", "天文", "宇宙", "太空", "n"]
-        },
-        {
-          name: "Frontend Mentor · 前端挑战",
-          url: "https://www.frontendmentor.io/challenges",
-          desc: "浏览前端挑战集合，可作为网页设计练习入口。",
-          tag: "网页生成",
-          keywords: ["frontend", "mentor", "前端", "挑战", "f"]
-        },
-        {
-          name: "Google Doodles · 创意涂鸦",
-          url: "https://www.google.com/doodles",
-          desc: "进入 Google 涂鸦 archive，浏览创意互动网页。",
-          tag: "创意网页",
-          keywords: ["google", "谷歌", "涂鸦", "g"]
-        },
-        {
-          name: "哔哩哔哩 · 首页",
-          url: "https://www.bilibili.com/",
-          desc: "进入哔哩哔哩首页，可从视频、番剧与社区内容中继续探索。",
-          tag: "视频社区",
-          keywords: ["b站", "哔哩哔哩", "bilibili", "哔哩", "b"]
-        },
-        {
-          name: "百度 · 搜索入口",
-          url: "https://www.baidu.com/",
-          desc: "进入百度搜索首页，适合作为中文网络检索的传送起点。",
-          tag: "中文搜索",
-          keywords: ["百度", "baidu", "搜索", "b"]
-        },
-        {
-          name: "Random.org · 随机数服务",
-          url: "https://www.random.org/",
-          desc: "访问随机数服务官网，作为随机接口的公开演示入口。",
-          tag: "随机接口",
-          keywords: ["random", "随机", "r"]
-        },
-        {
-          name: "OpenAI · 官网",
-          url: "https://openai.com/",
-          desc: "进入 OpenAI 官方网站，了解模型、产品与研究信息。",
-          tag: "人工智能",
-          keywords: ["openai", "gpt", "人工智能", "ai", "o"]
-        }
-      ];
-
-      const portalSites = [
-        {
-          name: "The Useless Web",
-          url: "https://theuselessweb.com/",
-          desc: "进入一个随机的趣味网页，每次都会带来不同的怪诞体验。",
-          tag: "趣味随机"
-        },
-        {
-          name: "Listen to Wikipedia",
-          url: "https://listen.hatnote.com/",
-          desc: "以声音和视觉方式聆听维基百科实时编辑流。",
-          tag: "实时数据"
-        },
-        {
-          name: "Dungeons & Dragons Map Maker",
-          url: "https://dnd.wizards.com/",
-          desc: "进入奇幻冒险主题官网，适合作为技能发动后的冒险入口。",
-          tag: "奇幻入口"
+          name: "Google 全网搜索",
+          url: "https://www.google.com/search?q=",
+          random: "https://www.google.com/search?q=random+website+portal&igu=1"
         }
       ];
 
@@ -785,36 +708,27 @@
         }[char]));
       }
 
-      function buildQueryUrl(query) {
-        const q = query.trim() || "mysterious website random portal";
-        return `https://www.google.com/search?q=${encodeURIComponent(q)}&igu=1`;
-      }
-
-      function normalizePrefix(value) {
-        return value
-          .trim()
-          .toLowerCase()
-          .replace(/[\s._-]+/g, "");
-      }
-
       function pickRandom(list) {
         return list[Math.floor(Math.random() * list.length)];
       }
 
-      function matchByPrefix(prefix) {
-        const normalized = normalizePrefix(prefix);
-        if (!normalized) return [];
+      function buildQueryUrl(query) {
+        const q = query.trim() || "random website portal";
+        const engine = pickRandom(searchEngines);
+        return {
+          name: engine.name,
+          url: engine.url + encodeURIComponent(q),
+          desc: `已将接口母“${q}”提交给全网搜索；搜索结果由搜索引擎返回，本页面不内置目标网站。`
+        };
+      }
 
-        return randomSites.filter((site) => {
-          const haystacks = [
-            site.name,
-            site.url,
-            site.tag,
-            ...(site.keywords || [])
-          ].map((item) => normalizePrefix(item));
-
-          return haystacks.some((item) => item.startsWith(normalized));
-        });
+      function buildRandomEntry() {
+        const engine = pickRandom(searchEngines);
+        return {
+          name: "全网随机探索入口",
+          url: engine.random,
+          desc: "未输入具体前缀，已生成全网随机网页探索搜索入口；可在结果中继续选择目标网站。"
+        };
       }
 
       function triggerSkill(power) {
@@ -878,33 +792,23 @@
           let message;
 
           if (mode === "prefix") {
-            const matches = matchByPrefix(query);
-            if (matches.length === 0) {
+            if (!query) {
               site = {
-                name: "前缀未命中 · 搜索入口",
-                url: buildQueryUrl(query),
-                desc: "内置网页池没有匹配的前几个字、首字母或域名前缀。已改为生成公开搜索链接，可继续查找目标网站。",
-                tag: "未命中"
+                name: "缺少前缀 · 全网搜索入口",
+                url: buildRandomEntry().url,
+                desc: "前缀模式需要输入网站名称前几个字、英文首字母或域名前缀；当前已生成随机全网探索入口。"
               };
-              message = `前缀“${query}”未命中，已生成搜索入口：${site.url}`;
+              message = "未输入前缀，已生成全网随机搜索入口。";
             } else {
-              site = pickRandom(matches);
-              message = `前缀“${query}”命中 ${matches.length} 个网页，随机锁定：${site.name}`;
+              site = buildQueryUrl(query);
+              message = `已按“${query}”发起全网搜索：${site.name}`;
             }
           } else if (mode === "query") {
-            site = {
-              name: "关键词搜索接口",
-              url: buildQueryUrl(query),
-              desc: "已将接口母编码为搜索查询。此模式不调用私有接口，也不读取你的输入内容。",
-              tag: "关键词"
-            };
+            site = buildQueryUrl(query);
             message = `关键词接口已生成：${site.url}`;
-          } else if (mode === "portal") {
-            site = pickRandom(portalSites);
-            message = `随机趣味入口锁定：${site.name}`;
           } else {
-            site = pickRandom(randomSites);
-            message = `随机网页锁定：${site.name}`;
+            site = buildRandomEntry();
+            message = `全网随机探索入口已生成：${site.name}`;
           }
 
           showResult(site, query, modeSelect.options[modeSelect.selectedIndex].text);
@@ -944,8 +848,8 @@
         const isPrefix = modeSelect.value === "prefix";
         queryInput.placeholder = isPrefix
           ? "输入网站名称前几个字、英文首字母或域名前缀，例如：百、B、Github、zh"
-          : "输入接口母；关键词模式会生成搜索链接";
-        launchBtn.textContent = modeSelect.value === "random" ? "直接发动" : "发动匹配";
+          : "输入接口母；留空时生成全网随机探索入口";
+        launchBtn.textContent = modeSelect.value === "random" ? "直接发动" : "发动全网搜索";
       });
 
       launchBtn.addEventListener("click", launch);
@@ -963,7 +867,7 @@
 
       setPower();
       modeSelect.dispatchEvent(new Event("change"));
-      log("本地接口已就绪。直接发动可随机抽取；选择前缀匹配后输入前几个字或首字母。", "ok");
+      log("本地接口已就绪。直接发动生成全网随机探索入口；选择全网搜索后输入前几个字、首字母或域名前缀。", "ok");
       log("注意：浏览器可能阻止自动弹窗，可使用结果区链接手动进入。", "warn");
     })();
   </script>
