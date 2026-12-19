@@ -549,7 +549,7 @@
         <div class="eyebrow">Random Web Gate</div>
         <h1>接口已接通<span>未知网页</span></h1>
         <p class="lead">
-          选择“直接发动”，不输入任何条件即可随机抽取网页；选择“前缀匹配”，输入目标网站名称的前几个字或首字母，系统会从匹配网页中随机抽取。
+          选择“直接发动”，从全网搜索结果中随机选取真实网站；选择“全网搜索”，输入目标网站名称的前几个字、英文首字母或域名前缀，直接打开搜索结果。
         </p>
         <div class="controls">
           <button id="launchBtn" type="button">直接发动</button>
@@ -570,7 +570,7 @@
           <div>
             <label class="query-label" for="modeSelect">发动方式</label>
             <select id="modeSelect">
-              <option value="random">方案一：直接发动（全网随机入口）</option>
+              <option value="random">方案一：直接发动（随机真实网站）</option>
               <option value="prefix">方案二：全网搜索（首字母/前几个字）</option>
               <option value="query">关键词搜索入口</option>
             </select>
@@ -613,7 +613,7 @@
         <div class="core">
           <div class="core-card">
             <b>01 / 直接发动</b>
-            <span>不输入目标前缀，直接生成全网随机网页探索入口。</span>
+            <span>不输入目标前缀，从全网搜索结果中随机抽取一个真实网站；无法解析时提供搜索页兜底。</span>
           </div>
           <div class="core-card">
             <b>02 / 全网搜索</b>
@@ -752,8 +752,88 @@
         return {
           name: "全网随机探索入口",
           url: chosen.engine.random,
-          desc: "未输入具体前缀，已生成全网随机网页探索搜索入口；可在结果中继续选择目标网站。"
+          desc: "未输入具体前缀，已生成全网随机网页探索搜索入口；可在结果中继续选择目标网站。",
+          searchUrl: chosen.engine.random
         };
+      }
+
+      function isLikelySiteUrl(value) {
+        try {
+          const url = new URL(value);
+          if (!["http:", "https:"].includes(url.protocol)) return false;
+          const host = url.hostname.toLowerCase();
+          if (!host.includes(".")) return false;
+          if (host.endsWith("baidu.com") || host.endsWith("bing.com") || host.endsWith("sogou.com") ||
+              host.endsWith("duckduckgo.com") || host.endsWith("google.com") || host.endsWith("googleapis.com")) {
+            return false;
+          }
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function decodeBingUrl(href) {
+        try {
+          const url = new URL(href);
+          const encoded = url.searchParams.get("u") || "";
+          if (!encoded.startsWith("a1")) return href;
+          const raw = encoded.slice(2);
+          const decoded = decodeURIComponent(escape(atob(raw)));
+          return isLikelySiteUrl(decoded) ? decoded : href;
+        } catch {
+          return href;
+        }
+      }
+
+      function extractSiteCandidates(html, engineIndex) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, "text/html");
+        const candidates = [];
+        const seen = new Set();
+        const anchors = Array.from(doc.querySelectorAll("a[href]"));
+
+        for (const anchor of anchors) {
+          let href = anchor.href;
+          if (engineIndex === 1) href = decodeBingUrl(href);
+          if (!isLikelySiteUrl(href)) continue;
+
+          const url = new URL(href);
+          if (seen.has(url.href)) continue;
+          seen.add(url.href);
+          const title = anchor.textContent.trim() || url.hostname;
+          candidates.push({
+            name: title.slice(0, 80),
+            url: url.href,
+            desc: `从全网搜索结果中解析出的随机目标：${url.hostname}。`,
+            source: "search-result"
+          });
+        }
+
+        return candidates;
+      }
+
+      async function fetchRandomSite(searchUrl, engineIndex) {
+        const proxyList = [
+          (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+          (u) => `https://corsproxy.io/?url=${encodeURIComponent(u)}`,
+          (u) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`
+        ];
+
+        for (const buildProxy of proxyList) {
+          try {
+            const response = await fetch(buildProxy(searchUrl), { cache: "no-store" });
+            if (!response.ok) continue;
+            const html = await response.text();
+            const candidates = extractSiteCandidates(html, engineIndex);
+            if (candidates.length) {
+              return pickRandom(candidates);
+            }
+          } catch {
+            // 尝试下一个只读代理。
+          }
+        }
+        return null;
       }
 
       function triggerSkill(power) {
@@ -779,6 +859,12 @@
         resultDesc.textContent = `${site.desc}${query ? ` 当前接口母：${query}` : ""} 模式：${mode}`;
         resultLink.href = site.url;
         resultBox.classList.add("show");
+      }
+
+      function showFallbackSearch(searchSite, reason) {
+        showResult(searchSite, lastQuery, modeSelect.options[modeSelect.selectedIndex].text);
+        log(`${reason}已改为打开搜索结果页，可在结果里手动选择网站。`, "warn");
+        openTarget(searchSite.url);
       }
 
       function openTarget(url) {
@@ -812,7 +898,7 @@
         log(`抽取模式：${modeSelect.options[modeSelect.selectedIndex].text}；能量：${power}%`);
         triggerSkill(power);
 
-        window.setTimeout(() => {
+        window.setTimeout(async () => {
           let site;
           let message;
 
@@ -829,22 +915,45 @@
               site = buildQueryUrl(query);
               message = `已按“${query}”发起全网搜索：${site.name}`;
             }
-          } else if (mode === "query") {
-            site = buildQueryUrl(query);
-            message = `关键词接口已生成：${site.name}`;
-          } else {
-            site = buildRandomEntry();
-            message = `全网随机探索入口已生成：${site.name}`;
+            showResult(site, query, modeSelect.options[modeSelect.selectedIndex].text);
+            setStatus("搜索入口已锁定", "active");
+            log(message, "ok");
+            try { openTarget(site.url); }
+            catch (error) { log(`自动打开失败：${error.message || error}。可手动点击结果链接。`, "bad"); }
+            busy = false;
+            launchBtn.disabled = false;
+            return;
           }
 
-          showResult(site, query, modeSelect.options[modeSelect.selectedIndex].text);
-          setStatus("传送目标已锁定", "active");
-          log(message, "ok");
+          if (mode === "query") {
+            site = buildQueryUrl(query);
+            message = `关键词接口已生成：${site.name}`;
+            showResult(site, query, modeSelect.options[modeSelect.selectedIndex].text);
+            setStatus("搜索入口已锁定", "active");
+            log(message, "ok");
+            try { openTarget(site.url); }
+            catch (error) { log(`自动打开失败：${error.message || error}。可手动点击结果链接。`, "bad"); }
+            busy = false;
+            launchBtn.disabled = false;
+            return;
+          }
 
-          try {
-            openTarget(site.url);
-          } catch (error) {
-            log(`自动打开失败：${error.message || error}。可手动点击结果链接。`, "bad");
+          const searchSite = buildRandomEntry();
+          setStatus("正在从全网搜索结果中抽取网站…", "loading");
+          log("正在通过公开搜索结果解析随机目标；若搜索页禁止跨域读取，将自动切换为搜索页兜底。", "");
+          const randomSite = await fetchRandomSite(searchSite.searchUrl, lastEngineIndex);
+
+          if (randomSite) {
+            site = randomSite;
+            message = `全网结果解析成功，随机锁定：${site.name}`;
+            showResult(site, query, modeSelect.options[modeSelect.selectedIndex].text);
+            setStatus("随机网站已锁定", "active");
+            log(message, "ok");
+            try { openTarget(site.url); }
+            catch (error) { log(`自动打开失败：${error.message || error}。可手动点击结果链接。`, "bad"); }
+          } else {
+            showFallbackSearch(searchSite, "未能从当前搜索结果中解析出可直接打开的网站。");
+            setStatus("随机网站解析失败 · 已切换搜索兜底", "");
           }
 
           busy = false;
@@ -874,7 +983,7 @@
         const isPrefix = modeSelect.value === "prefix";
         queryInput.placeholder = isPrefix
           ? "输入网站名称前几个字、英文首字母或域名前缀，例如：百、B、Github、zh"
-          : "输入接口母；留空时生成全网随机探索入口";
+          : "输入接口母；直接发动可留空，将从全网结果中随机抽取网站";
         launchBtn.textContent = modeSelect.value === "random" ? "直接发动" : "发动全网搜索";
       });
 
@@ -885,16 +994,35 @@
         log("结果面板已清除。");
       });
       copyBtn.addEventListener("click", copyUrl);
-      retryEngineBtn.addEventListener("click", () => {
+      retryEngineBtn.addEventListener("click", async () => {
         if (!lastUrl) {
           log("还没有可切换的搜索链接，请先发动技能。", "warn");
           return;
         }
 
-        const next = lastIsRandom
-          ? buildRandomEntry(lastEngineIndex)
-          : buildQueryUrl(lastQuery, lastEngineIndex);
+        if (lastIsRandom) {
+          busy = true;
+          launchBtn.disabled = true;
+          setStatus("正在切换搜索源并抽取随机网站…", "loading");
+          const searchSite = buildRandomEntry(lastEngineIndex);
+          const randomSite = await fetchRandomSite(searchSite.searchUrl, lastEngineIndex);
 
+          if (randomSite) {
+            showResult(randomSite, lastQuery, modeSelect.options[modeSelect.selectedIndex].text);
+            setStatus("随机网站已锁定", "active");
+            log(`已切换搜索引擎并锁定：${randomSite.name}`, "ok");
+            openTarget(randomSite.url);
+          } else {
+            showFallbackSearch(searchSite, "切换后仍无法解析随机网站。");
+            setStatus("已切换搜索兜底", "");
+          }
+
+          busy = false;
+          launchBtn.disabled = false;
+          return;
+        }
+
+        const next = buildQueryUrl(lastQuery, lastEngineIndex);
         showResult(next, lastQuery, modeSelect.options[modeSelect.selectedIndex].text);
         log(`已切换搜索引擎：${next.name}`, "ok");
       });
@@ -906,8 +1034,8 @@
 
       setPower();
       modeSelect.dispatchEvent(new Event("change"));
-      log("本地接口已就绪。直接发动生成全网随机探索入口；选择全网搜索后输入前几个字、首字母或域名前缀。", "ok");
-      log("注意：浏览器可能阻止自动弹窗，可使用结果区链接手动进入。", "warn");
+      log("本地接口已就绪。直接发动会从全网搜索结果中尝试随机抽取真实网站；选择全网搜索后输入前几个字、首字母或域名前缀。", "ok");
+      log("注意：部分搜索引擎会禁止跨域读取；解析失败时会自动切换到搜索页兜底，浏览器也可能阻止自动弹窗。", "warn");
     })();
   </script>
 </body>
