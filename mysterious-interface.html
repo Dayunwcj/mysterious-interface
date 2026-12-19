@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<!-- saved from url=(0271)https://p9-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/f053bd2bdd074968a3400ad1db97e36d.html~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261218194052EBCA36B81D40A093F37A&rrcfp=935dee89&x-expires=1798198916&x-signature=1ZgXW0mAOA%2BlA%2F3HkPbaYkb67FE%3D -->
+<html lang="zh-CN" data-immersive-translate-page-theme="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>神秘接口 · 随机次元之门</title>
+  <style>
+    :root {
+      --red: #ff263d;
+      --red-soft: rgba(255, 38, 61, .28);
+      --gold: #e7b96c;
+      --bg: #050506;
+      --panel: rgba(14, 14, 18, .82);
+      --line: rgba(255, 255, 255, .13);
+      --text: #f4f0e8;
+      --muted: #99938b;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      min-height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 15%, rgba(255, 38, 61, .15), transparent 34%),
+        radial-gradient(circle at 80% 80%, rgba(120, 40, 200, .1), transparent 36%),
+        #050506;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      opacity: .12;
+      background:
+        repeating-linear-gradient(to bottom, transparent 0 3px, rgba(255,255,255,.05) 3px 4px),
+        repeating-linear-gradient(to right, transparent 0 90px, rgba(255,38,61,.08) 90px 91px);
+      mix-blend-mode: screen;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      z-index: 19;
+      background: radial-gradient(circle, transparent 40%, rgba(0,0,0,.72) 100%);
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: .12em;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 11px;
+      height: 11px;
+      border: 2px solid var(--red);
+      transform: rotate(45deg);
+      box-shadow: 0 0 18px var(--red);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 520px;
+      margin: 28px 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 38, 61, .32);
+      background: #09090b;
+      box-shadow: 0 0 70px rgba(255, 38, 61, .09), inset 0 0 100px rgba(0,0,0,.8);
+      clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(.35) contrast(1.18) brightness(.78);
+      transform: scale(1.03);
+      transition: transform .35s ease, filter .35s ease;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(3,3,4,.94) 0%, rgba(3,3,4,.58) 38%, rgba(3,3,4,.12) 70%),
+        linear-gradient(0deg, rgba(0,0,0,.88), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero.firing .hero-image {
+      transform: scale(1.09) rotate(-.25deg);
+      filter: grayscale(.1) contrast(1.35) brightness(.95) saturate(1.4);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      width: min(570px, 86%);
+      padding: 54px 0 46px 42px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--red);
+      font: 700 12px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--red);
+      box-shadow: 0 0 12px var(--red);
+    }
+
+    h1 {
+      margin: 22px 0 14px;
+      font-size: clamp(40px, 7vw, 76px);
+      line-height: .94;
+      letter-spacing: -.06em;
+      text-transform: uppercase;
+      text-shadow: 0 0 28px rgba(255,38,61,.35);
+    }
+
+    h1 span {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(244,240,232,.8);
+    }
+
+    .lead {
+      max-width: 470px;
+      margin: 0 0 28px;
+      color: #c8c1b8;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--red);
+      color: #fff;
+      background: linear-gradient(135deg, #9e1020, #e11d34 55%, #5b0812);
+      padding: 15px 24px;
+      cursor: pointer;
+      font: 800 15px/1 "Microsoft YaHei", sans-serif;
+      letter-spacing: .12em;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      box-shadow: 0 0 28px rgba(255,38,61,.28);
+      transition: transform .15s ease, filter .15s ease, box-shadow .15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.15);
+      box-shadow: 0 0 42px rgba(255,38,61,.48);
+    }
+
+    button:active:not(:disabled) { transform: translateY(1px) scale(.985); }
+    button:disabled { opacity: .58; cursor: wait; filter: grayscale(.45); }
+
+    .secondary {
+      border-color: rgba(255,255,255,.25);
+      background: rgba(255,255,255,.045);
+      box-shadow: none;
+      color: #d8d2c8;
+    }
+
+    .hint {
+      color: var(--muted);
+      font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: .04em;
+    }
+
+    .scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      top: -10%;
+      z-index: 3;
+      background: linear-gradient(90deg, transparent, rgba(255,60,80,.8), transparent);
+      box-shadow: 0 0 18px var(--red);
+      opacity: 0;
+    }
+
+    .hero.firing .scan-line {
+      animation: scan 1.1s linear;
+    }
+
+    @keyframes scan {
+      0% { top: -10%; opacity: 0; }
+      12% { opacity: 1; }
+      100% { top: 110%; opacity: 0; }
+    }
+
+    .impact {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 63% 52%, rgba(255,255,255,.92) 0 2%, rgba(255,38,61,.55) 8%, transparent 34%);
+      mix-blend-mode: screen;
+    }
+
+    .hero.firing .impact { animation: impact .72s ease-out; }
+
+    @keyframes impact {
+      0% { opacity: 0; transform: scale(.35); }
+      12% { opacity: 1; transform: scale(1.2); }
+      100% { opacity: 0; transform: scale(1.8); }
+    }
+
+    .skill-text {
+      position: absolute;
+      right: 5%;
+      top: 43%;
+      z-index: 5;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,.75);
+      font-size: clamp(38px, 7vw, 88px);
+      font-weight: 900;
+      letter-spacing: -.06em;
+      transform: rotate(-7deg) scale(1.4);
+      opacity: 0;
+      text-shadow: 0 0 28px rgba(255,38,61,.8);
+    }
+
+    .hero.firing .skill-text {
+      animation: skillBurst .9s cubic-bezier(.18,.84,.24,1) forwards;
+    }
+
+    @keyframes skillBurst {
+      0% { opacity: 0; transform: rotate(-7deg) scale(1.5); }
+      18% { opacity: 1; transform: rotate(-7deg) scale(1); }
+      68% { opacity: 1; }
+      100% { opacity: 0; transform: rotate(-7deg) scale(1.08) translateY(-24px); }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 18px;
+    }
+
+    .panel {
+      position: relative;
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+      box-shadow: 0 24px 70px rgba(0,0,0,.28);
+      backdrop-filter: blur(10px);
+    }
+
+    .panel-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font: 700 12px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 7px;
+      border-radius: 50%;
+      background: #5c5c5c;
+      box-shadow: 0 0 0 transparent;
+    }
+
+    .status-dot.active {
+      background: #52ff9a;
+      box-shadow: 0 0 14px #52ff9a;
+    }
+
+    .status-dot.loading {
+      background: var(--gold);
+      box-shadow: 0 0 14px var(--gold);
+      animation: blink .55s infinite alternate;
+    }
+
+    @keyframes blink { to { opacity: .35; } }
+
+    .query-label {
+      display: block;
+      margin-bottom: 8px;
+      color: #c8c1b8;
+      font-size: 13px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid rgba(255,255,255,.18);
+      outline: none;
+      color: var(--text);
+      background: rgba(0,0,0,.42);
+      font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(255,38,61,.13);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,.18);
+      color: var(--text);
+      background: #101014;
+      outline: none;
+    }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    input[type="range"] { width: 100%; accent-color: var(--red); }
+
+    output {
+      min-width: 54px;
+      text-align: right;
+      color: var(--gold);
+      font: 700 13px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .log {
+      min-height: 230px;
+      max-height: 340px;
+      overflow: auto;
+      margin: 0;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(0,0,0,.45);
+      color: #b9c4b7;
+      font: 12px/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+      scrollbar-width: thin;
+    }
+
+    .log .time { color: #676b66; }
+    .log .ok { color: #63ff9f; }
+    .log .warn { color: var(--gold); }
+    .log .bad { color: #ff6070; }
+
+    .result {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px solid rgba(82,255,154,.25);
+      background: rgba(20, 60, 39, .12);
+    }
+
+    .result.show { display: block; animation: rise .35s ease; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .result p {
+      margin: 0 0 14px;
+      color: #b9b2a8;
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .result-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .result-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 12px 16px;
+      color: #050506;
+      background: #d9f7df;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: .06em;
+    }
+
+    .result-link.alt {
+      color: var(--text);
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.22);
+    }
+
+    .core {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .core-card {
+      padding: 15px 13px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.025);
+    }
+
+    .core-card b {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--gold);
+      font: 700 12px/1.2 ui-monospace, monospace;
+      letter-spacing: .12em;
+    }
+
+    .core-card span {
+      color: #aaa39a;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    footer {
+      margin-top: 22px;
+      color: #68635d;
+      font: 12px/1.7 ui-monospace, monospace;
+      text-align: center;
+    }
+
+    .shake { animation: shake .42s ease; }
+
+    @keyframes shake {
+      0%,100% { transform: translate(0,0); }
+      20% { transform: translate(-5px,2px); }
+      40% { transform: translate(5px,-2px); }
+      60% { transform: translate(-3px,-1px); }
+      80% { transform: translate(3px,1px); }
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { min-height: 570px; }
+      .hero-copy { padding: 40px 24px 36px; }
+      .skill-text { right: 2%; top: 34%; }
+      .core { grid-template-columns: 1fr; }
+      .topbar { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><i class="brand-mark"></i> MYSTERY INTERFACE / 01</div>
+      <div>LOCAL SINGLE-FILE · RANDOM PORTAL</div>
+    </header>
+
+    <section class="hero" id="hero">
+      <img class="hero-image" id="heroImage" alt="暗黑漫画风格的神秘格斗者，周身环绕红色能量" src="./mysterious-interface_files/V8g4YT4Nup" onerror="this.style.display='none';document.getElementById('heroFallback').style.display='grid';">
+      <div class="hero-fallback" id="heroFallback" style="display:none;position:absolute;inset:0;place-items:center;background:radial-gradient(circle at 50% 60%,#45101b,#08080a 58%);z-index:1;">
+        <strong style="font-size:clamp(38px,8vw,86px);color:#fff;text-shadow:0 0 30px #ff263d;">神秘接口</strong>
+      </div>
+      <div class="scan-line"></div>
+      <div class="impact"></div>
+      <div class="skill-text" id="skillText">领域发动</div>
+
+      <div class="hero-copy">
+        <div class="eyebrow">Random Web Gate</div>
+        <h1>接口已接通<span>未知网页</span></h1>
+        <p class="lead">
+          输入一个接口指令，按下发动按钮。系统会随机抽取一个公开网页作为传送目标，并在本地触发能量扫描、震屏与技能爆发效果。
+        </p>
+        <div class="controls">
+          <button id="launchBtn" type="button">发动随机接口</button>
+          <button class="secondary" id="closeResultBtn" type="button">清除结果</button>
+        </div>
+        <p class="hint">提示：默认随机目标为公开网页；若浏览器拦截弹窗，可在结果区手动点击进入。</p>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <div class="panel-title">
+          <span><i class="status-dot" id="statusDot"></i><span id="statusText">待机 · 接口未触发</span></span>
+          <span id="requestCount">REQ 000</span>
+        </div>
+
+        <label class="query-label" for="queryInput">接口母 / 指令词（可选）</label>
+        <input id="queryInput" type="text" maxlength="80" placeholder="例如：神秘网页、随机传送、探索接口" autocomplete="off">
+
+        <div class="field-row">
+          <div>
+            <label class="query-label" for="modeSelect">抽取方式</label>
+            <select id="modeSelect">
+              <option value="random">完全随机网页</option>
+              <option value="query">按关键词随机搜索</option>
+              <option value="portal">随机趣味入口</option>
+            </select>
+          </div>
+          <div>
+            <label class="query-label" for="openMode">打开方式</label>
+            <select id="openMode">
+              <option value="new">新标签页</option>
+              <option value="current">当前页面跳转</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="range-row">
+          <label class="query-label" for="powerRange" style="margin:0;">技能能量</label>
+          <input id="powerRange" type="range" min="10" max="100" value="75">
+          <output id="powerOutput">75%</output>
+        </div>
+
+        <div class="result" id="resultBox" aria-live="polite">
+          <h3 id="resultTitle">随机目标已锁定</h3>
+          <p id="resultDesc"></p>
+          <div class="result-actions">
+            <a class="result-link" id="resultLink" href="https://p9-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/f053bd2bdd074968a3400ad1db97e36d.html~tplv-a9rns2rl98-image.image?lk3s=8e244e95&amp;rcl=20261218194052EBCA36B81D40A093F37A&amp;rrcfp=935dee89&amp;x-expires=1798198916&amp;x-signature=1ZgXW0mAOA%2BlA%2F3HkPbaYkb67FE%3D#" target="_blank" rel="noopener noreferrer">进入目标网页</a>
+            <button class="result-link alt" id="copyBtn" type="button">复制网址</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>传送日志 / TRANSMISSION LOG</span>
+          <span>LOCAL</span>
+        </div>
+        <pre class="log" id="logBox" aria-live="polite"><div><span class="time">[13:50:53]</span> <span class="ok">本地接口已就绪。输入接口母，或直接点击发动。</span></div><div><span class="time">[13:50:53]</span> <span class="warn">注意：浏览器可能阻止自动弹窗，可使用结果区链接手动进入。</span></div></pre>
+        <div class="core">
+          <div class="core-card">
+            <b>01 / 随机池</b>
+            <span>内置多个公开网页与趣味入口，每次按序号随机抽取。</span>
+          </div>
+          <div class="core-card">
+            <b>02 / 关键词模式</b>
+            <span>输入接口母后生成搜索链接，不要求联网调用私有接口。</span>
+          </div>
+          <div class="core-card">
+            <b>03 / 离线运行</b>
+            <span>HTML、CSS、JavaScript 均在本文件内，无需安装 Python 或服务器。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      本页面仅生成公开网页跳转与本地视觉特效；不收集、不上传输入内容，也不执行下载、安装或系统命令。
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const $ = (id) => document.getElementById(id);
+      const launchBtn = $("launchBtn");
+      const closeResultBtn = $("closeResultBtn");
+      const queryInput = $("queryInput");
+      const modeSelect = $("modeSelect");
+      const openMode = $("openMode");
+      const powerRange = $("powerRange");
+      const powerOutput = $("powerOutput");
+      const hero = $("hero");
+      const skillText = $("skillText");
+      const statusDot = $("statusDot");
+      const statusText = $("statusText");
+      const requestCount = $("requestCount");
+      const resultBox = $("resultBox");
+      const resultTitle = $("resultTitle");
+      const resultDesc = $("resultDesc");
+      const resultLink = $("resultLink");
+      const copyBtn = $("copyBtn");
+      const logBox = $("logBox");
+
+      const randomSites = [
+        {
+          name: "Wikipedia · 随机词条",
+          url: "https://zh.wikipedia.org/wiki/Special:Random",
+          desc: "进入维基百科随机词条，适合开启一次未知知识传送。",
+          tag: "知识随机"
+        },
+        {
+          name: "GitHub · 随机仓库",
+          url: "https://github.com/random-issue",
+          desc: "前往 GitHub 探索随机开源项目与代码社区。",
+          tag: "开源探索"
+        },
+        {
+          name: "MDN · 随机文档",
+          url: "https://developer.mozilla.org/zh-CN/docs/Web",
+          desc: "进入 Web 技术文档库，寻找下一个网页开发灵感。",
+          tag: "前端接口"
+        },
+        {
+          name: "NASA · 随机天文图片",
+          url: "https://apod.nasa.gov/apod/astropix.html",
+          desc: "查看 NASA 每日天文图，从神秘宇宙画面开始。",
+          tag: "宇宙视觉"
+        },
+        {
+          name: "Frontend Mentor · 作品挑战",
+          url: "https://www.frontendmentor.io/challenges",
+          desc: "随机浏览前端挑战集合，可作为网页设计练习入口。",
+          tag: "网页生成"
+        },
+        {
+          name: "Google Doodles · 创意 archive",
+          url: "https://www.google.com/doodles",
+          desc: "进入 Google 涂鸦 archive，浏览创意互动网页。",
+          tag: "创意网页"
+        },
+        {
+          name: "Wikimedia Commons · 随机媒体",
+          url: "https://commons.wikimedia.org/wiki/Special:FilePath/Example.jpg",
+          desc: "维基媒体资源入口；该固定路径仅用于测试跳转，实际图片可能需要手动替换。",
+          tag: "媒体资源"
+        },
+        {
+          name: "Random.org · 随机数服务",
+          url: "https://www.random.org/",
+          desc: "访问随机数服务官网，作为随机接口的公开演示入口。",
+          tag: "随机接口"
+        }
+      ];
+
+      const portalSites = [
+        {
+          name: "The Useless Web",
+          url: "https://theuselessweb.com/",
+          desc: "进入一个随机的趣味网页，每次都会带来不同的怪诞体验。",
+          tag: "趣味随机"
+        },
+        {
+          name: "Listen to Wikipedia",
+          url: "https://listen.hatnote.com/",
+          desc: "以声音和视觉方式聆听维基百科实时编辑流。",
+          tag: "实时数据"
+        },
+        {
+          name: "Dungeons & Dragons Map Maker",
+          url: "https://dnd.wizards.com/",
+          desc: "进入奇幻冒险主题官网，适合作为技能发动后的冒险入口。",
+          tag: "奇幻入口"
+        }
+      ];
+
+      let requestNumber = 0;
+      let busy = false;
+      let lastUrl = "";
+
+      function now() {
+        const d = new Date();
+        return d.toLocaleTimeString("zh-CN", { hour12: false });
+      }
+
+      function log(message, type = "") {
+        const line = document.createElement("div");
+        line.innerHTML = `<span class="time">[${now()}]</span> <span class="${type}">${message}</span>`;
+        logBox.appendChild(line);
+        logBox.scrollTop = logBox.scrollHeight;
+      }
+
+      function setStatus(text, state = "") {
+        statusText.textContent = text;
+        statusDot.className = `status-dot ${state}`;
+      }
+
+      function setPower() {
+        powerOutput.value = `${powerRange.value}%`;
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        }[char]));
+      }
+
+      function buildQueryUrl(query) {
+        const q = query.trim() || "mysterious website random portal";
+        return `https://www.google.com/search?q=${encodeURIComponent(q)}&igu=1`;
+      }
+
+      function pickRandom(list) {
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function triggerSkill(power) {
+        hero.classList.remove("firing", "shake");
+        void hero.offsetWidth;
+        hero.classList.add("firing");
+
+        if (power >= 65) {
+          hero.classList.add("shake");
+        }
+
+        const phrases = ["领域发动", "接口激活", "次元传送", "未知网页"];
+        skillText.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+
+        window.setTimeout(() => {
+          hero.classList.remove("firing", "shake");
+        }, 1000);
+      }
+
+      function showResult(site, query, mode) {
+        lastUrl = site.url;
+        resultTitle.textContent = site.name;
+        resultDesc.textContent = `${site.desc}${query ? ` 当前接口母：${query}` : ""} 模式：${mode}`;
+        resultLink.href = site.url;
+        resultBox.classList.add("show");
+      }
+
+      function openTarget(url) {
+        if (openMode.value === "current") {
+          window.location.assign(url);
+          return;
+        }
+
+        const popup = window.open(url, "_blank", "noopener,noreferrer");
+        if (!popup) {
+          log("浏览器拦截了自动弹窗，已在结果区提供手动进入按钮。", "warn");
+        } else {
+          log("新标签页已打开目标网页。", "ok");
+        }
+      }
+
+      function launch() {
+        if (busy) return;
+        busy = true;
+        launchBtn.disabled = true;
+        resultBox.classList.remove("show");
+        requestNumber += 1;
+        requestCount.textContent = `REQ ${String(requestNumber).padStart(3, "0")}`;
+
+        const query = queryInput.value.trim();
+        const mode = modeSelect.value;
+        const power = Number(powerRange.value);
+
+        setStatus("正在锁定随机网页…", "loading");
+        log(`收到接口母：${query ? escapeHtml(query) : "（空）"}`);
+        log(`抽取模式：${modeSelect.options[modeSelect.selectedIndex].text}；能量：${power}%`);
+        triggerSkill(power);
+
+        window.setTimeout(() => {
+          let site;
+          let message;
+
+          if (mode === "query") {
+            site = {
+              name: "关键词搜索接口",
+              url: buildQueryUrl(query),
+              desc: "已将接口母编码为搜索查询。此模式不调用私有接口，也不读取你的输入内容。",
+              tag: "关键词"
+            };
+            message = `关键词接口已生成：${site.url}`;
+          } else if (mode === "portal") {
+            site = pickRandom(portalSites);
+            message = `随机趣味入口锁定：${site.name}`;
+          } else {
+            site = pickRandom(randomSites);
+            message = `随机网页锁定：${site.name}`;
+          }
+
+          showResult(site, query, modeSelect.options[modeSelect.selectedIndex].text);
+          setStatus("传送目标已锁定", "active");
+          log(message, "ok");
+
+          try {
+            openTarget(site.url);
+          } catch (error) {
+            log(`自动打开失败：${error.message || error}。可手动点击结果链接。`, "bad");
+          }
+
+          busy = false;
+          launchBtn.disabled = false;
+        }, 850);
+      }
+
+      async function copyUrl() {
+        if (!lastUrl) return;
+        try {
+          await navigator.clipboard.writeText(lastUrl);
+          log("目标网址已复制到剪贴板。", "ok");
+          copyBtn.textContent = "已复制";
+          window.setTimeout(() => { copyBtn.textContent = "复制网址"; }, 1400);
+        } catch {
+          const temp = document.createElement("textarea");
+          temp.value = lastUrl;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          temp.remove();
+          log("目标网址已复制（兼容模式）。", "ok");
+        }
+      }
+
+      launchBtn.addEventListener("click", launch);
+      closeResultBtn.addEventListener("click", () => {
+        resultBox.classList.remove("show");
+        setStatus("待机 · 接口未触发", "");
+        log("结果面板已清除。");
+      });
+      copyBtn.addEventListener("click", copyUrl);
+      powerRange.addEventListener("input", setPower);
+
+      queryInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") launch();
+      });
+
+      setPower();
+      log("本地接口已就绪。输入接口母，或直接点击发动。", "ok");
+      log("注意：浏览器可能阻止自动弹窗，可使用结果区链接手动进入。", "warn");
+    })();
+  </script>
+
+
+</body><div id="immersive-translate-popup" style="all: initial"><template shadowrootmode="open"><div id="mount" style="display: block;"><div class="imt-fb-container right imt-notranslate    " data-theme="dark" style="z-index: 2147483647; pointer-events: none; right: 0px; display: flex; top: 335px;"><div hidden="" class="imt-no-events " id="manga-button" style="position: relative;"><div class=" " style="position: relative; pointer-events: all; display: inline-block;"><div><div class="imt-manga-button btn-animate" style="opacity: 0.7; transform: translateX(2px);"><div style="position: relative;"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" style="vertical-align: middle;"><path d="M14.8853 4.92364C14.8853 4.92364 16.3905 10.4362 22.6668 4C22.6668 4 20.3381 10.8907 25.3364 10.0843C25.3364 10.0843 22.0563 15.6994 29 18.0599C29 18.0599 22.9934 19.306 21.1617 28C21.1617 28 17.7679 24.54 14.8853 27.3549C14.8853 27.3549 13.3233 23.5724 7.33097 26.27C7.33097 26.27 10.1141 20.6549 4.83179 21.0507C4.83179 21.0507 7.16057 18.8955 3 15.9047C3 15.9047 7.50137 16.1833 6.33697 11.7117C6.33697 11.7117 10.0005 12.3421 8.66576 6.82957C8.65156 6.81491 12.4855 9.80574 14.8853 4.92364Z" fill="#ED6D8F"></path><path d="M20.8599 13.7022C20.885 13.1361 20.9543 12.5713 20.9959 12.0052C21.0337 11.568 20.8107 11.2794 20.3876 11.18C20.0759 11.1013 19.7508 11.0867 19.433 11.137C19.1951 11.1945 18.9542 11.2396 18.7113 11.2721C18.2403 11.3028 17.9973 11.5275 17.9796 11.988C17.977 12.0833 17.9596 12.1777 17.928 12.268C17.3034 13.9102 16.6774 15.5499 16.0503 17.1873C16.0301 17.2401 16.0062 17.2904 15.9671 17.3776C15.7291 16.8975 15.4281 16.4898 15.2745 15.9986C14.8073 14.5152 14.3186 13.033 13.8312 11.5594C13.6826 11.1112 13.3489 10.9344 12.8754 11.0216C12.7889 11.0365 12.7008 11.0398 12.6134 11.0314C12.2241 10.9938 11.8311 11.0404 11.4623 11.1677C11.0946 11.2991 10.9498 11.557 11.0152 11.9254C11.0428 12.0371 11.0643 12.1503 11.0795 12.2643C11.1223 13.1902 11.1777 14.1087 11.2054 15.0321C11.257 16.7992 11.2117 18.5651 11.0858 20.3284C11.0644 20.6354 11.0304 20.9424 11.0228 21.2494C11.0115 21.6092 11.1613 21.7811 11.5266 21.8143C11.9976 21.8573 12.4711 21.8708 12.9421 21.9088C13.0309 21.9201 13.121 21.9003 13.1962 21.8528C13.2714 21.8053 13.3268 21.7334 13.3527 21.6497C13.3996 21.5394 13.4252 21.4216 13.4282 21.3022C13.4295 20.8258 13.4207 20.3493 13.4081 19.8741C13.393 19.3264 13.3917 18.7763 13.3438 18.231C13.2857 17.5839 13.266 16.934 13.2847 16.2847C13.2847 16.2466 13.291 16.2073 13.2985 16.1312C13.3338 16.2024 13.3514 16.2356 13.3665 16.2712C13.9017 17.5228 14.3617 18.8037 14.7443 20.1074C14.7928 20.2421 14.7928 20.3889 14.7443 20.5237C14.6322 20.8196 14.7141 21.037 14.9659 21.1377C15.4445 21.3268 15.9331 21.4926 16.4155 21.6731C16.4865 21.7033 16.566 21.7091 16.6408 21.6895C16.7157 21.6698 16.7815 21.6259 16.8273 21.565C16.9085 21.4643 16.9743 21.3526 17.0225 21.2335C17.0537 21.1374 17.0798 21.0399 17.1006 20.9412C17.3185 20.2425 17.5653 19.5499 17.7517 18.8438C17.9785 17.9723 18.2624 17.1158 18.6018 16.2798C18.6201 16.2439 18.6411 16.2094 18.6647 16.1766C18.6761 16.2319 18.6761 16.254 18.6761 16.2761C18.6345 17.59 18.5955 18.8978 18.5501 20.2056C18.5363 20.5949 18.491 20.9829 18.4809 21.3722C18.4721 21.705 18.6207 21.8708 18.9557 21.9002C19.4355 21.9432 19.9191 21.9592 20.4002 21.9973C20.4888 22.0079 20.5784 21.9875 20.653 21.9399C20.7277 21.8922 20.7827 21.8203 20.8082 21.7369C20.8531 21.6305 20.8766 21.5167 20.8775 21.4017C20.88 20.7668 20.8674 20.132 20.8674 19.4971C20.8662 19.2846 20.8687 19.0722 20.8523 18.8622C20.8158 18.3968 20.7264 17.9314 20.7339 17.4685C20.7515 16.2122 20.8044 14.9572 20.8599 13.7022Z" fill="white"></path></svg></div></div></div></div></div><div class="imt-fb-action-button" style="display: flex; align-items: center; flex-direction: row; gap: 8px;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none" style="display: block; opacity: 0;"><g clip-path="url(#clip0_38845_9816)"><path d="M7 14C5.14348 14 3.36301 13.2625 2.05025 11.9497C0.737498 10.637 0 8.85652 0 7C0 5.14348 0.737498 3.36301 2.05025 2.05025C3.36301 0.737498 5.14348 0 7 0C8.85652 0 10.637 0.737498 11.9497 2.05025C13.2625 3.36301 14 5.14348 14 7C14 8.85652 13.2625 10.637 11.9497 11.9497C10.637 13.2625 8.85652 14 7 14Z" fill="#B1B1B1" fill-opacity="0.4"></path><path d="M6.11754 7.00052L4.18254 5.06452C4.06786 4.94725 4.00406 4.78948 4.00498 4.62546C4.00589 4.46144 4.07145 4.3044 4.18744 4.18841C4.30342 4.07243 4.46046 4.00687 4.62448 4.00595C4.7885 4.00503 4.94627 4.06884 5.06354 4.18352L6.99954 6.11852L8.93554 4.18352C8.99315 4.1246 9.06188 4.07771 9.13774 4.04554C9.2136 4.01337 9.29508 3.99656 9.37748 3.9961C9.45988 3.99564 9.54155 4.01153 9.61777 4.04285C9.69398 4.07417 9.76323 4.1203 9.82149 4.17857C9.87976 4.23683 9.92589 4.30608 9.95721 4.38229C9.98853 4.45851 10.0044 4.54018 10.004 4.62258C10.0035 4.70497 9.98669 4.78646 9.95452 4.86232C9.92235 4.93818 9.87545 5.00691 9.81654 5.06452L7.88154 7.00052L9.81654 8.93652C9.93122 9.05379 9.99502 9.21155 9.99411 9.37557C9.99319 9.5396 9.92763 9.69664 9.81164 9.81262C9.69566 9.9286 9.53862 9.99417 9.3746 9.99508C9.21058 9.996 9.05281 9.9322 8.93554 9.81752L6.99954 7.88252L5.06354 9.81752C5.00593 9.87643 4.93721 9.92333 4.86135 9.9555C4.78549 9.98767 4.704 10.0045 4.6216 10.0049C4.5392 10.0054 4.45753 9.9895 4.38131 9.95818C4.3051 9.92686 4.23585 9.88073 4.17759 9.82247C4.11932 9.7642 4.0732 9.69496 4.04188 9.61874C4.01056 9.54253 3.99467 9.46086 3.99513 9.37846C3.99559 9.29606 4.01239 9.21457 4.04456 9.13871C4.07673 9.06285 4.12363 8.99413 4.18254 8.93652L6.11754 7.00052Z" fill="white"></path></g><defs><clippath id="clip0_38845_9816"><rect width="14" height="14" fill="white"></rect></clippath></defs></svg><div style="position: relative;"><div class="imt-fb-btn right btn-animate  " dir="ltr" style="opacity: 0.7;"><div class=" " style="position: relative; pointer-events: all; display: inline-block;"><div><div class="imt-fb-btn-content"><svg class="imt-fb-logo-img imt-fb-logo-img-big-bg" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 14C0 6.26801 6.26801 0 14 0C21.732 0 28 6.26801 28 14C28 21.732 21.732 28 14 28C6.26801 28 0 21.732 0 14Z" fill="#ED6D8F"></path><path d="M7.30921 15.6381C7.53044 15.6381 7.70979 15.8175 7.70979 16.0387V19.0088C7.70979 19.934 8.45993 20.684 9.38526 20.684H11.7557C11.9769 20.684 12.1562 20.8634 12.1562 21.0846V22.152C12.1562 22.3732 11.9769 22.5526 11.7557 22.5526H9.38526C7.42782 22.5526 5.84099 20.966 5.84099 19.0088V16.0387C5.84099 15.8175 6.02034 15.6381 6.24157 15.6381H7.30921ZM18.9876 12.6944C19.1515 12.6944 19.2989 12.7943 19.3597 12.9466L22.9711 22.0036C23.076 22.2667 22.8822 22.5526 22.599 22.5526H21.4672C21.3016 22.5526 21.153 22.4506 21.0934 22.2961L20.2724 20.1673C20.2128 20.0128 20.0643 19.9108 19.8986 19.9108H16.7508C16.5852 19.9108 16.4366 20.0128 16.377 20.1673L15.556 22.2961C15.4964 22.4506 15.3478 22.5526 15.1822 22.5526H14.0504C13.7672 22.5526 13.5734 22.2667 13.6783 22.0036L17.2897 12.9466C17.3505 12.7943 17.4979 12.6944 17.6618 12.6944H18.9876ZM18.5116 15.6017C18.4456 15.4308 18.2038 15.4308 18.1378 15.6017L17.3016 17.7699C17.251 17.9011 17.3478 18.0423 17.4885 18.0423H19.1609C19.3016 18.0423 19.3984 17.9012 19.3478 17.7699L18.5116 15.6017ZM9.69589 5.30028C9.79943 4.8999 10.368 4.89991 10.4715 5.30028L11.1086 7.76368C11.3244 8.59845 11.9396 9.27221 12.7513 9.56299L14.9019 10.3334C15.2559 10.4602 15.2559 10.9608 14.9019 11.0876L12.7513 11.8581C11.9396 12.1489 11.3244 12.8226 11.1086 13.6574L10.4715 16.1208C10.368 16.5212 9.79943 16.5212 9.69589 16.1208L9.05884 13.6574C8.84297 12.8226 8.22786 12.1489 7.41615 11.8581L5.26548 11.0876C4.91151 10.9608 4.91151 10.4602 5.26548 10.3334L7.41615 9.56299C8.22786 9.27221 8.84297 8.59844 9.05884 7.76368L9.69589 5.30028ZM18.0064 6.20485C19.9639 6.20485 21.5507 7.79145 21.5507 9.74861V11.281C21.5507 11.5022 21.3713 11.6816 21.1501 11.6816H20.0825C19.8612 11.6816 19.6819 11.5022 19.6819 11.281V9.74861C19.6819 8.82341 18.9318 8.07338 18.0064 8.07338H14.4343C14.2131 8.07338 14.0337 7.89403 14.0337 7.6728V6.60543C14.0337 6.3842 14.2131 6.20486 14.4343 6.20485H18.0064Z" fill="white"></path></svg></div></div></div></div><div title="关闭悬浮球" class="imt-fb-close-button btn-animate " style="opacity: 0; pointer-events: none; filter: blur(1px); transition: opacity 110ms cubic-bezier(0.4, 0, 1, 1), filter 110ms cubic-bezier(0.4, 0, 1, 1); will-change: opacity, filter;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none"><g clip-path="url(#clip0_38845_9816)"><path d="M7 14C5.14348 14 3.36301 13.2625 2.05025 11.9497C0.737498 10.637 0 8.85652 0 7C0 5.14348 0.737498 3.36301 2.05025 2.05025C3.36301 0.737498 5.14348 0 7 0C8.85652 0 10.637 0.737498 11.9497 2.05025C13.2625 3.36301 14 5.14348 14 7C14 8.85652 13.2625 10.637 11.9497 11.9497C10.637 13.2625 8.85652 14 7 14Z" fill="#B1B1B1" fill-opacity="0.4"></path><path d="M6.11754 7.00052L4.18254 5.06452C4.06786 4.94725 4.00406 4.78948 4.00498 4.62546C4.00589 4.46144 4.07145 4.3044 4.18744 4.18841C4.30342 4.07243 4.46046 4.00687 4.62448 4.00595C4.7885 4.00503 4.94627 4.06884 5.06354 4.18352L6.99954 6.11852L8.93554 4.18352C8.99315 4.1246 9.06188 4.07771 9.13774 4.04554C9.2136 4.01337 9.29508 3.99656 9.37748 3.9961C9.45988 3.99564 9.54155 4.01153 9.61777 4.04285C9.69398 4.07417 9.76323 4.1203 9.82149 4.17857C9.87976 4.23683 9.92589 4.30608 9.95721 4.38229C9.98853 4.45851 10.0044 4.54018 10.004 4.62258C10.0035 4.70497 9.98669 4.78646 9.95452 4.86232C9.92235 4.93818 9.87545 5.00691 9.81654 5.06452L7.88154 7.00052L9.81654 8.93652C9.93122 9.05379 9.99502 9.21155 9.99411 9.37557C9.99319 9.5396 9.92763 9.69664 9.81164 9.81262C9.69566 9.9286 9.53862 9.99417 9.3746 9.99508C9.21058 9.996 9.05281 9.9322 8.93554 9.81752L6.99954 7.88252L5.06354 9.81752C5.00593 9.87643 4.93721 9.92333 4.86135 9.9555C4.78549 9.98767 4.704 10.0045 4.6216 10.0049C4.5392 10.0054 4.45753 9.9895 4.38131 9.95818C4.3051 9.92686 4.23585 9.88073 4.17759 9.82247C4.11932 9.7642 4.0732 9.69496 4.04188 9.61874C4.01056 9.54253 3.99467 9.46086 3.99513 9.37846C3.99559 9.29606 4.01239 9.21457 4.04456 9.13871C4.07673 9.06285 4.12363 8.99413 4.18254 8.93652L6.11754 7.00052Z" fill="white"></path></g><defs><clippath id="clip0_38845_9816"><rect width="14" height="14" fill="white"></rect></clippath></defs></svg></div></div><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none" style="display: none; opacity: 0;"><g clip-path="url(#clip0_38845_9816)"><path d="M7 14C5.14348 14 3.36301 13.2625 2.05025 11.9497C0.737498 10.637 0 8.85652 0 7C0 5.14348 0.737498 3.36301 2.05025 2.05025C3.36301 0.737498 5.14348 0 7 0C8.85652 0 10.637 0.737498 11.9497 2.05025C13.2625 3.36301 14 5.14348 14 7C14 8.85652 13.2625 10.637 11.9497 11.9497C10.637 13.2625 8.85652 14 7 14Z" fill="#B1B1B1" fill-opacity="0.4"></path><path d="M6.11754 7.00052L4.18254 5.06452C4.06786 4.94725 4.00406 4.78948 4.00498 4.62546C4.00589 4.46144 4.07145 4.3044 4.18744 4.18841C4.30342 4.07243 4.46046 4.00687 4.62448 4.00595C4.7885 4.00503 4.94627 4.06884 5.06354 4.18352L6.99954 6.11852L8.93554 4.18352C8.99315 4.1246 9.06188 4.07771 9.13774 4.04554C9.2136 4.01337 9.29508 3.99656 9.37748 3.9961C9.45988 3.99564 9.54155 4.01153 9.61777 4.04285C9.69398 4.07417 9.76323 4.1203 9.82149 4.17857C9.87976 4.23683 9.92589 4.30608 9.95721 4.38229C9.98853 4.45851 10.0044 4.54018 10.004 4.62258C10.0035 4.70497 9.98669 4.78646 9.95452 4.86232C9.92235 4.93818 9.87545 5.00691 9.81654 5.06452L7.88154 7.00052L9.81654 8.93652C9.93122 9.05379 9.99502 9.21155 9.99411 9.37557C9.99319 9.5396 9.92763 9.69664 9.81164 9.81262C9.69566 9.9286 9.53862 9.99417 9.3746 9.99508C9.21058 9.996 9.05281 9.9322 8.93554 9.81752L6.99954 7.88252L5.06354 9.81752C5.00593 9.87643 4.93721 9.92333 4.86135 9.9555C4.78549 9.98767 4.704 10.0045 4.6216 10.0049C4.5392 10.0054 4.45753 9.9895 4.38131 9.95818C4.3051 9.92686 4.23585 9.88073 4.17759 9.82247C4.11932 9.7642 4.0732 9.69496 4.04188 9.61874C4.01056 9.54253 3.99467 9.46086 3.99513 9.37846C3.99559 9.29606 4.01239 9.21457 4.04456 9.13871C4.07673 9.06285 4.12363 8.99413 4.18254 8.93652L6.11754 7.00052Z" fill="white"></path></g><defs><clippath id="clip0_38845_9816"><rect width="14" height="14" fill="white"></rect></clippath></defs></svg></div><div class="btn-animate imt-fb-action-button" style="margin-top: 10px; transform: translateX(-5px); opacity: 0; pointer-events: none; filter: blur(1px); transition: opacity 110ms cubic-bezier(0.4, 0, 1, 1), filter 110ms cubic-bezier(0.4, 0, 1, 1); will-change: opacity, filter;"><div class=" btn-animate" style="position: relative; pointer-events: none; display: inline-block;"><div><div class="imt-fb-round-button"><svg class="imt-fb-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" style="width: 24px; height: 24px;"><path d="M17 8.66797H11.375" stroke="#ED6D8F" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12.625 15.332L7 15.332" stroke="#ED6D8F" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15.125 17C16.1605 17 17 16.1605 17 15.125C17 14.0895 16.1605 13.25 15.125 13.25C14.0895 13.25 13.25 14.0895 13.25 15.125C13.25 16.1605 14.0895 17 15.125 17Z" stroke="#ED6D8F" stroke-linecap="round" stroke-linejoin="round"></path><path d="M8.875 10.75C9.91053 10.75 10.75 9.91053 10.75 8.875C10.75 7.83947 9.91053 7 8.875 7C7.83947 7 7 7.83947 7 8.875C7 9.91053 7.83947 10.75 8.875 10.75Z" stroke="#ED6D8F" stroke-linecap="round" stroke-linejoin="round"></path><rect x="3" y="4" width="18" height="16" rx="1.66667" stroke="#ED6D8F"></rect></svg></div></div></div></div><div class="btn-animate imt-fb-action-button" style="margin-top: 10px; transform: translateX(-5px); opacity: 0; pointer-events: none; filter: blur(1px); transition: opacity 110ms cubic-bezier(0.4, 0, 1, 1), filter 110ms cubic-bezier(0.4, 0, 1, 1); will-change: opacity, filter;"><div class=" btn-animate" style="position: relative; pointer-events: none; display: inline-block;"><div><div class="imt-fb-round-button"><svg class="imt-fb-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><mask id="mask0_43829_2633" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20" style="mask-type: alpha;"><rect width="20" height="20" fill="#D9D9D9"></rect></mask><g mask="url(#mask0_43829_2633)"><path d="M9.99546 12.2609C10.1639 12.2609 10.305 12.2055 10.4188 12.0946C10.5327 11.9838 10.5896 11.8441 10.5896 11.6755C10.5896 11.507 10.5342 11.3659 10.4234 11.2521C10.3124 11.1384 10.1727 11.0815 10.0042 11.0815C9.83574 11.0815 9.69463 11.1369 9.58088 11.2478C9.46699 11.3586 9.41005 11.4982 9.41005 11.6667C9.41005 11.8353 9.46546 11.9765 9.5763 12.0903C9.68727 12.204 9.82699 12.2609 9.99546 12.2609ZM9.99546 10.1936C10.148 10.1936 10.2771 10.1418 10.3828 10.0382C10.4886 9.93443 10.5415 9.80568 10.5415 9.65193V5.20318C10.5415 5.04943 10.49 4.92075 10.3871 4.81713C10.2844 4.71338 10.1567 4.66151 10.0042 4.66151C9.85171 4.66151 9.72261 4.71338 9.61692 4.81713C9.51109 4.92075 9.45817 5.04943 9.45817 5.20318V9.65193C9.45817 9.80568 9.50963 9.93443 9.61255 10.0382C9.71532 10.1418 9.84296 10.1936 9.99546 10.1936ZM5.03192 14.5846L3.55359 16.063C3.34262 16.2739 3.10032 16.3221 2.82671 16.2076C2.55324 16.093 2.4165 15.8864 2.4165 15.5878V3.75776C2.4165 3.38262 2.54602 3.06554 2.80505 2.80651C3.06407 2.54748 3.38116 2.41797 3.7563 2.41797H16.2434C16.6185 2.41797 16.9356 2.54748 17.1946 2.80651C17.4537 3.06554 17.5832 3.38262 17.5832 3.75776V13.2448C17.5832 13.62 17.4537 13.9371 17.1946 14.1961C16.9356 14.4551 16.6185 14.5846 16.2434 14.5846H5.03192ZM4.58317 13.5013H16.2434C16.3075 13.5013 16.3663 13.4746 16.4196 13.4211C16.4731 13.3678 16.4998 13.309 16.4998 13.2448V3.75776C16.4998 3.69359 16.4731 3.63484 16.4196 3.58151C16.3663 3.52804 16.3075 3.5013 16.2434 3.5013H3.7563C3.69213 3.5013 3.63338 3.52804 3.58005 3.58151C3.52657 3.63484 3.49984 3.69359 3.49984 3.75776V14.5928L4.58317 13.5013Z" fill="#ED6D8F"></path></g></svg></div></div></div></div><div hidden="" id="immersive-translate-popup-overlay" class="immersive-translate-popup-overlay"><div class="immersive-translate-popup-wrapper" style="position: fixed; top: 335px; right: 65px;"></div></div></div></div></template></div></html>
