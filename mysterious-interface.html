@@ -597,8 +597,9 @@
           <h3 id="resultTitle">随机目标已锁定</h3>
           <p id="resultDesc"></p>
           <div class="result-actions">
-            <a class="result-link" id="resultLink" href="#" target="_blank" rel="noopener noreferrer">进入目标网页</a>
+            <a class="result-link" id="resultLink" href="#" target="_blank" rel="noopener noreferrer">进入搜索结果</a>
             <button class="result-link alt" id="copyBtn" type="button">复制网址</button>
+            <button class="result-link alt" id="retryEngineBtn" type="button">换搜索引擎</button>
           </div>
         </div>
       </div>
@@ -653,13 +654,24 @@
       const resultDesc = $("resultDesc");
       const resultLink = $("resultLink");
       const copyBtn = $("copyBtn");
+      const retryEngineBtn = $("retryEngineBtn");
       const logBox = $("logBox");
 
       const searchEngines = [
         {
+          name: "百度全网搜索",
+          url: "https://www.baidu.com/s?wd=",
+          random: "https://www.baidu.com/s?wd=%E9%9A%8F%E6%9C%BA%E7%BD%91%E7%AB%99%E6%8E%A2%E7%B4%A2%E5%85%A5%E5%8F%A3"
+        },
+        {
           name: "Bing 全网搜索",
           url: "https://www.bing.com/search?q=",
           random: "https://www.bing.com/search?q=random+website+portal&form=QBLH"
+        },
+        {
+          name: "搜狗全网搜索",
+          url: "https://www.sogou.com/web?query=",
+          random: "https://www.sogou.com/web?query=%E9%9A%8F%E6%9C%BA%E7%BD%91%E7%AB%99%E6%8E%A2%E7%B4%A2%E5%85%A5%E5%8F%A3"
         },
         {
           name: "DuckDuckGo 全网搜索",
@@ -676,6 +688,10 @@
       let requestNumber = 0;
       let busy = false;
       let lastUrl = "";
+      let lastQuery = "";
+      let lastMode = "";
+      let lastIsRandom = false;
+      let lastEngineIndex = 0;
 
       function now() {
         const d = new Date();
@@ -712,21 +728,30 @@
         return list[Math.floor(Math.random() * list.length)];
       }
 
-      function buildQueryUrl(query) {
+      function chooseEngine(excludeIndex = -1) {
+        const candidates = searchEngines
+          .map((engine, index) => ({ engine, index }))
+          .filter((item) => item.index !== excludeIndex);
+        return pickRandom(candidates);
+      }
+
+      function buildQueryUrl(query, excludeIndex = -1) {
         const q = query.trim() || "random website portal";
-        const engine = pickRandom(searchEngines);
+        const chosen = chooseEngine(excludeIndex);
+        lastEngineIndex = chosen.index;
         return {
-          name: engine.name,
-          url: engine.url + encodeURIComponent(q),
-          desc: `已将接口母“${q}”提交给全网搜索；搜索结果由搜索引擎返回，本页面不内置目标网站。`
+          name: chosen.engine.name,
+          url: chosen.engine.url + encodeURIComponent(q),
+          desc: `已将接口母“${q}”提交给全网搜索；当前优先使用国内可访问入口，Google 仅作为备用引擎。`
         };
       }
 
-      function buildRandomEntry() {
-        const engine = pickRandom(searchEngines);
+      function buildRandomEntry(excludeIndex = -1) {
+        const chosen = chooseEngine(excludeIndex);
+        lastEngineIndex = chosen.index;
         return {
           name: "全网随机探索入口",
-          url: engine.random,
+          url: chosen.engine.random,
           desc: "未输入具体前缀，已生成全网随机网页探索搜索入口；可在结果中继续选择目标网站。"
         };
       }
@@ -791,13 +816,14 @@
           let site;
           let message;
 
+          lastQuery = query;
+          lastMode = mode;
+          lastIsRandom = mode === "random";
+
           if (mode === "prefix") {
             if (!query) {
-              site = {
-                name: "缺少前缀 · 全网搜索入口",
-                url: buildRandomEntry().url,
-                desc: "前缀模式需要输入网站名称前几个字、英文首字母或域名前缀；当前已生成随机全网探索入口。"
-              };
+              site = buildRandomEntry();
+              lastIsRandom = true;
               message = "未输入前缀，已生成全网随机搜索入口。";
             } else {
               site = buildQueryUrl(query);
@@ -805,7 +831,7 @@
             }
           } else if (mode === "query") {
             site = buildQueryUrl(query);
-            message = `关键词接口已生成：${site.url}`;
+            message = `关键词接口已生成：${site.name}`;
           } else {
             site = buildRandomEntry();
             message = `全网随机探索入口已生成：${site.name}`;
@@ -859,6 +885,19 @@
         log("结果面板已清除。");
       });
       copyBtn.addEventListener("click", copyUrl);
+      retryEngineBtn.addEventListener("click", () => {
+        if (!lastUrl) {
+          log("还没有可切换的搜索链接，请先发动技能。", "warn");
+          return;
+        }
+
+        const next = lastIsRandom
+          ? buildRandomEntry(lastEngineIndex)
+          : buildQueryUrl(lastQuery, lastEngineIndex);
+
+        showResult(next, lastQuery, modeSelect.options[modeSelect.selectedIndex].text);
+        log(`已切换搜索引擎：${next.name}`, "ok");
+      });
       powerRange.addEventListener("input", setPower);
 
       queryInput.addEventListener("keydown", (event) => {
